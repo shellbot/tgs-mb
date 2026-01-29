@@ -1,0 +1,11 @@
+/archetypes
+/content
+/data
+/public
+/resources
+/themes
+.DS_Store
+
+*.lock
+*.yaml
+*.yml

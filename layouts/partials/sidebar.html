@@ -1,0 +1,30 @@
+<div class="sidebar">
+
+		<div class="widget">
+			<img src="{{ $.Site.BaseURL }}uploads/2026/106340109-173218977543467-2457318261609187388-n-1.png" class="img-fluid" alt="Michelle, a pale-skinned white woman with glasses and long dark hair, holding up an embroidery hoop and smiling mischievously at the camera">
+			<p>Tutorials, stitchy project updates and general waffling in superior text-based form!</p>
+			<a  class="btn btn-warning btn-lg" href="{{ $.Site.BaseURL }}feed.json">
+				<i class="bi bi-rss"></i> RSS
+			</a>
+		</div>
+
+	{{ $list := ($.Site.GetPage "taxonomyTerm" "categories").Pages }}
+	{{ if gt (len $list) 0 }}
+		<div class="widget">
+    		<h3 class="bi bi-tags">Categories</h3>
+    		<ul>
+    			{{ range $list }}
+    				<li><a href="{{ .Permalink }}">{{ .Title }}</a></li>
+    			{{ end }}
+    		</ul>
+		</div>
+
+		<div class="widget">
+			<a class="img" href="https://no-ai-icon.com/statement/?url=thegiddystitcher.com">
+				<img src="{{ $.Site.BaseURL }}uploads/2026/no-ai.png" alt="100% Human Created Content">
+			</a>
+			<p>and check out <a href="{{ $.Site.BaseURL }}blogroll">my blogroll</a> for more</p>
+		</div>
+
+	{{ end }}
+</div>

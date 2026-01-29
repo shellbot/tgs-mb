@@ -1,0 +1,35 @@
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="{{ $.Site.BaseURL }}" class="logo d-flex align-items-center me-auto me-xl-0">
+        <img src="{{ $.Site.BaseURL }}uploads/2026/thegiddystitcher-logo-outlined.png" alt="The Giddy Stitcher">
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+			<li class="dropdown">
+				<a href="{{ $.Site.BaseURL }}">Blog</a>
+				<ul>
+					<li><a href="{{ $.Site.BaseURL }}archive">Archive</a></li>
+					<li><a href="{{ $.Site.BaseURL }}blogroll">Blogroll</a></li>
+					<li><a href="{{ $.Site.BaseURL }}feeds">RSS</a></li>
+				</ul>
+			</li>
+			<li><a href="{{ $.Site.BaseURL }}about">About</a></li>
+            <!--<li><a href="{{ $.Site.BaseURL }}makes">Makes</a></li>-->
+            <li><a href="{{ $.Site.BaseURL }}contact">Contact</a></li>
+          <li>
+            <div class="social-links d-flex">
+              <a href="https://youtube.com/@thegiddystitcher/videos" class="youtube"><i class="bi bi-youtube"></i><span class="visibly-hidden">YouTube</span></a>
+              <a rel="me" href="https://sunny.garden/@thegiddystitcher" class="mastodon"><i class="bi bi-mastodon"></i><span class="visibly-hidden">Mastodon</span></a>
+			  <!-- <a href="https://instagram.com/thegiddystitcher" class="instagram"><i class="bi bi-instagram"></i><span class="visibly-hidden">Instagram</span></a> -->
+              <a href="https://ko-fi.com/thegiddystitcher/shop" class="kofi"><i class="bi bi-shop-window"></i><span class="visibly-hidden">Ko-fi shop</span></a>
+              <!--<a href="https://discord.gg/MhMFUPEmZ8" class="discord"><i class="bi bi-discord"></i><span class="visibly-hidden">Discord</span></a>-->
+            </div>
+          </li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>

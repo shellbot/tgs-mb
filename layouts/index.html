@@ -1,0 +1,81 @@
+{{ define "main" -}}
+
+    <!-- Hero Section -->
+<section class="section hero">
+
+	<div class="container section-title">
+              <h2>Multicrafter extraordinaire<br></h2>
+              <p><span>Making </span> <span class="description-title">all the things</span></p>
+	</div><!-- End Section Title -->
+
+</section><!-- /Hero Section -->
+
+  <section class="posts section">
+		<div class="container">
+
+    		<div class="row">
+
+
+					<div class="col-lg-3 col-sm-12 order-last">
+              			{{ partial "sidebar.html" . }}
+					</div>
+
+					<div class="col-lg-9 col-sm-12 order-first">
+ {{- $pages := where .Site.Pages "Type" "post" -}}
+    {{- $paginator := .Paginate $pages -}}
+
+    {{ range $paginator.Pages }}
+
+      <article class="post row">
+
+        	{{- $list := where .Site.Pages ".Params.photos" "!=" nil -}}
+        		{{- $len := (len $list) -}}
+        		{{ range $index, $value := $list }}
+        			<div class="post-thumbnail col-lg-5 col-sm-12">
+        				<a href="{{ .Permalink }}">
+        					{{ range first 1 .Params.photos }}
+        						<img src="{{ . }}">
+        					{{ end }}
+        				</a>
+        			</div>
+        		{{ end }}
+        
+        		<div class="post-body col-lg-7 col-sm-12">
+                <div class="post-date">
+                  <a href="{{ .Permalink }}"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z0700" }}">{{ .Date.Format "Jan 2, 2006" }}</time></a> 
+                  {{ if gt .ReadingTime 2 }}
+                    · {{ .ReadingTime }} min read
+                  {{ end }}
+                </div>
+        
+                {{ if .Title }}
+                  <h1 class="post-title">
+                    <a href="{{ .Permalink }}">{{ .Title }}</a>
+                  </h1>
+                {{ end }}
+        
+                <p>
+                  {{ .Summary | strings.Truncate 200 }}
+                </p>
+        
+                {{ if .Title }}
+                  <div class="read-more-link">
+                    <a href="{{ .Permalink }}">Read More &raquo;</a>
+                  </div>
+                {{ end }}
+        
+        		</div>
+
+				<hr class="post-separator">
+              </article>
+
+            {{- end }}
+					</div>
+
+    		</div>
+
+		</div>
+  </section>
+
+  {{ template "_internal/pagination.html" . }}
+{{- end }}
